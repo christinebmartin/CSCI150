@@ -1,0 +1,53 @@
+# create storage for input
+names = []
+prices = []
+quantities = []
+
+#Print information request
+print(" ")
+print("Fill in the form below with your food items:")
+print(" Food Item: Enter the name of the food")
+print(" Price: Enter the price per item")
+print(" Quantity: Enter the number of items")
+print("")
+
+#Get input for item 1
+item1_name     = "lime"  #@param {type:"string"}
+item1_price    = .75     #@param {type:"number"}
+item1_quantity = 10      #@param {type:"number"}
+
+#Get input for item 2
+item2_name     = "banana"  #@param {type:"string"}
+item2_price    = 2      #@param {type:"number"}
+item2_quantity = 4         #@param {type:"number"}
+
+#Validate quantity is a whole number
+if item1_quantity != int(item1_quantity) or item2_quantity != int(item2_quantity):
+    print("Error: Quantity must be a whole number. Please update and re-run.")
+else:
+  
+# Store inputs into lists
+  names      = [item1_name, item2_name]
+  prices     = [float(item1_price), float(item2_price)]
+  quantities = [int(item1_quantity), int(item2_quantity)]
+
+#Calculate total cost and gratuity
+  item1_total = prices[0] * quantities[0] #calculate total cost of item 1
+  item2_total = prices[1] * quantities[1] #calculate total cost of item 2
+
+  subtotal = item1_total + item2_total #calculate total of items 1 and 2
+  gratuity = subtotal * 0.15 #calculate gratuity
+  grand_total = subtotal + gratuity #calculate receipt total
+
+# Print receipt
+print("")
+print("Itemized Receipt") #Receipt header
+print("=" * 47) #print a divider between calculations and title
+print(f" {names[0]:<20} Qty {quantities[0]:<3} @ ${prices[0]:.2f} = ${item1_total:>6.2f}") #show price to 2 decimal places
+print(f" {names[1]:<20} Qty {quantities[1]:<3} @ ${prices[1]:.2f} = ${item2_total:>6.2f}") #show price to 2 decimal places
+print("-" * 47 ) #print divider
+print(f" {'Subtotal':<38} ${subtotal:>6.2f}") #align to the right
+print(f" {'Gratuity (15%)':<38} ${gratuity:>6.2f}") #align to the right
+print("-" * 47) #print divider
+print(f" {'Total:':<38} ${grand_total:>6.2f}") #align to the right
+print("Thank you for your order".center(47))
